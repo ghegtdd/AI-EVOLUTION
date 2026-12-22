@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI EVOLUTION</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 15px;
+  font-family: Arial, sans-serif;
+  background: #090d18;
+  color: white;
+}
+
+.app {
+  max-width: 600px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 20px 5px;
+}
+
+.logo {
+  font-size: 45px;
+}
+
+h1 {
+  color: #65d9ff;
+  margin: 8px 0;
+}
+
+.plan-badge {
+  display: inline-block;
+  background: #163c35;
+  color: #7cffc5;
+  padding: 7px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+nav button {
+  flex: 1;
+  padding: 12px 5px;
+  background: #182238;
+  color: white;
+  border: 1px solid #34425f;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+nav button.active {
+  background: #087ca5;
+}
+
+.panel {
+  background: #111a2b;
+  border: 1px solid #263651;
+  border-radius: 14px;
+  padding: 18px;
+  min-height: 280px;
+}
+
+h2 {
+  color: #65d9ff;
+}
+
+.welcome {
+  color: #b9c7dd;
+  line-height: 1.6;
+}
+
+#messages {
+  height: 260px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+
+.message {
+  background: #1d2a42;
+  padding: 11px;
+  margin: 10px 0;
+  border-radius: 9px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  border-left: 3px solid #65d9ff;
+}
+
+.ai {
+  border-left: 3px solid #55e5a0;
+}
+
+.input-area {
+  display: flex;
+  gap: 7px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  padding: 13px;
+  border: 1px solid #40516d;
+  border-radius: 9px;
+  background: #091222;
+  color: white;
+  font-size: 15px;
+}
+
+.send {
+  padding: 12px 15px;
+  border: none;
+  border-radius: 9px;
+  background: #0788b5;
+  color: white;
+  font-weight: bold;
+}
+
+.info {
+  background: #1b2940;
+  padding: 14px;
+  border-radius: 10px;
+  margin: 12px 0;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  color: #7e91ad;
+  font-size: 12px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="logo">🧠</div>
+  <h1>AI EVOLUTION</h1>
+  <div class="plan-badge">FREE PLAN</div>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('chat', this)">Chat</button>
+  <button onclick="showPage('plans', this)">Plans</button>
+  <button onclick="showPage('owner', this)">Owner</button>
+</nav>
+
+<section class="panel" id="chat">
+  <h2>AI EVOLUTION</h2>
+  <p class="welcome">
+    তোমার নতুন AI সহকারী। কী জানতে চাও?
+  </p>
+
+  <div id="messages">
+    <div class="message ai">
+      স্বাগতম! আমি AI EVOLUTION-এর প্রাথমিক Prototype।
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input id="userInput" type="text"
+      placeholder="এখানে মেসেজ লেখো...">
+    <button class="send" onclick="sendMessage()">SEND</button>
+  </div>
+</section>
+
+<section class="panel" id="plans" style="display:none">
+  <h2>Our Plans</h2>
+
+  <div class="info">
+    <h3>FREE PLAN</h3>
+    প্রতিদিন ১,০০,০০০ শব্দ ব্যবহারের পরিকল্পনা।
+    <p>Price: Free</p>
+  </div>
+
+  <div class="info">
+    <h3>PREMIUM PLAN</h3>
+    Free Plan-এর চেয়ে অনেক বেশি ব্যবহারের সুবিধা।
+    <p>Price: $1–$2 / Month</p>
+  </div>
+
+  <p class="welcome">
+    Subscription system ভবিষ্যতে যুক্ত করা হবে।
+  </p>
+</section>
+
+<section class="panel" id="owner" style="display:none">
+  <h2>Owner Dashboard</h2>
+
+  <div class="info">
+    <h3>OWNER ACCESS</h3>
+    Owner: Project Creator
+    <p>Owner Plan: Free</p>
+    <p>Status: Demo Mode</p>
+  </div>
+
+  <div class="info">
+    <h3>Future Features</h3>
+    - User Management<br>
+    - Admin Management<br>
+    - Moderator Management<br>
+    - Usage Monitoring<br>
+    - AI Settings
+  </div>
+
+  <p class="welcome">
+    Owner Dashboard-এর আসল নিয়ন্ত্রণ ব্যবস্থা
+    পরবর্তী ধাপে তৈরি করা হবে।
+  </p>
+</section>
+
+<footer>
+  AI EVOLUTION Prototype — Version 1.0
+</footer>
+
+</div>
+
+<script>
+function showPage(page, button) {
+  document.getElementById("chat").style.display = "none";
+  document.getElementById("plans").style.display = "none";
+  document.getElementById("owner").style.display = "none";
+
+  document.getElementById(page).style.display = "block";
+
+  document.querySelectorAll("nav button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+}
+
+function sendMessage() {
+  const input = document.getElementById("userInput");
+  const messages = document.getElementById("messages");
+
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = question;
+  messages.appendChild(userMessage);
+
+  const aiMessage = document.createElement("div");
+  aiMessage.className = "message ai";
+  aiMessage.textContent =
+    "আমি AI EVOLUTION-এর প্রাথমিক Prototype। " +
+    "আমার আসল AI Model এখনো সংযুক্ত করা হয়নি। " +
+    "পরবর্তী ধাপে Backend ও AI API যুক্ত করা হবে।";
+
+  messages.appendChild(aiMessage);
+
+  input.value = "";
+  messages.scrollTop = messages.scrollHeight;
+}
+</script>
+
+</body>
+</html>
